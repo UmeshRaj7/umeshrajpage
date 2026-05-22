@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow-cyan" cx="35%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#00C6FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050810" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-violet" cx="75%" cy="55%" r="40%">
+      <stop offset="0%" stop-color="#7928CA" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#050810" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#162033" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#050810"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow-cyan)"/>
+  <rect width="1200" height="630" fill="url(#glow-violet)"/>
+
+  <!-- Left accent bar -->
+  <rect x="80" y="190" width="3" height="250" rx="1.5" fill="#00C6FF" opacity="0.6"/>
+
+  <!-- Label -->
+  <text x="104" y="230" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500"
+        fill="#00C6FF" letter-spacing="3" text-transform="uppercase" opacity="0.9">
+    TECHNICAL ARCHITECT · AI-FIRST ENGINEER
+  </text>
+
+  <!-- Main name -->
+  <text x="104" y="318" font-family="Space Grotesk, system-ui, sans-serif" font-size="72"
+        font-weight="700" fill="#E8EDF5" letter-spacing="-2">
+    Umesh Raj
+  </text>
+  <text x="104" y="402" font-family="Space Grotesk, system-ui, sans-serif" font-size="72"
+        font-weight="700" letter-spacing="-2">
+    <tspan fill="url(#text-grad)">Reddy</tspan>
+  </text>
+
+  <!-- Gradient for name accent -->
+  <defs>
+    <linearGradient id="text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00C6FF"/>
+      <stop offset="100%" stop-color="#7928CA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tagline -->
+  <text x="104" y="456" font-family="Inter, system-ui, sans-serif" font-size="22"
+        font-weight="400" fill="#8A95AA" letter-spacing="-0.3">
+    Building systems that think ahead and move fast.
+  </text>
+
+  <!-- Domain tags -->
+  <g transform="translate(104, 492)">
+    <rect width="94" height="28" rx="14" fill="#00C6FF" fill-opacity="0.1" stroke="#00C6FF" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="47" y="19" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500"
+          fill="#00C6FF" letter-spacing="1.5" text-anchor="middle">MOBILE</text>
+  </g>
+  <g transform="translate(210, 492)">
+    <rect width="94" height="28" rx="14" fill="#00C6FF" fill-opacity="0.1" stroke="#00C6FF" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="47" y="19" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500"
+          fill="#00C6FF" letter-spacing="1.5" text-anchor="middle">BACKEND</text>
+  </g>
+  <g transform="translate(316, 492)">
+    <rect width="70" height="28" rx="14" fill="#7928CA" fill-opacity="0.1" stroke="#7928CA" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="35" y="19" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500"
+          fill="#7928CA" letter-spacing="1.5" text-anchor="middle">AI</text>
+  </g>
+
+  <!-- URL -->
+  <text x="1120" y="598" font-family="JetBrains Mono, monospace" font-size="14"
+        font-weight="400" fill="#4A5568" text-anchor="end" letter-spacing="0.5">
+    umeshrajreddy.dev
+  </text>
+</svg>

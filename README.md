@@ -1,4 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Umesh Raj Reddy — Portfolio
+
+Personal brand website for **Umesh Raj Reddy** — Technical Architect and AI-First Engineer.
+
+Live: [umeshrajreddy.dev](https://umeshrajreddy.dev) *(coming soon)*
+
+---
+
+## Stack
+
+| Layer | Tech |
+|-------|------|
+| Framework | Next.js 16 App Router |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS v4 |
+| Animation | Framer Motion |
+| UI | shadcn/ui (base-nova) |
+| 3D | React Three Fiber + Drei |
+| Fonts | Space Grotesk · Inter · JetBrains Mono |
+| Deployment | Vercel |
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+---
+
+## Project Structure
+
+```
+src/
+  app/              → Root layout, page, global CSS
+  components/
+    layout/         → Header, Footer
+    sections/       → Page sections (Hero, About, Skills, ...)
+    shared/         → Reusable primitives (GlowCard, SectionLabel, etc.)
+    three/          → React Three Fiber scene components
+    ui/             → shadcn/ui components
+  config/           → siteConfig, navItems
+  data/             → All content (profile, experience, projects, skills, ...)
+  hooks/            → Custom React hooks
+  lib/              → cn() utility
+  styles/           → Framer Motion variants, font definitions
+  types/            → TypeScript interfaces
+```
+
+**All site content lives in `src/data/`.** Edit those files to update the site — no JSX changes needed for copy.
+
+---
+
+## Build
+
+```bash
+npm run build   # production build
+npm run lint    # lint check
+```
+
+---
+
+## Deployment
+
+Deploy to Vercel:
+
+```bash
+npx vercel
+```
+
+Set `NEXT_PUBLIC_SITE_URL` in Vercel environment variables.
+
+---
+
+## Content Updates
+
+| What | Where |
+|------|-------|
+| Profile / bio | `src/data/profile.ts` |
+| Work experience | `src/data/experience.ts` |
+| Projects | `src/data/projects.ts` |
+| Skills | `src/data/skills.ts` |
+| Open source repos | `src/data/repos.ts` |
+| Articles / writing | `src/data/articles.ts` |
+| Personal interests | `src/data/personal.ts` |
+| Site name / URLs | `src/config/site.ts` |
+
 
 ## Getting Started
 

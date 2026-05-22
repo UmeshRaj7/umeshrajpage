@@ -1,0 +1,290 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { ExternalLink, Code2, ArrowUpRight } from "lucide-react";
+import { SectionLabel } from "@/components/shared/SectionLabel";
+import { GradientText } from "@/components/shared/GradientText";
+import { Tag } from "@/components/shared/Tag";
+import { projects } from "@/data/projects";
+import { EASE_CINEMATIC } from "@/styles/animations";
+import type { ProjectItem, ProjectCategory } from "@/types";
+
+const categoryLabel: Record<ProjectCategory, string> = {
+  mobile: "Mobile",
+  web: "Web",
+  backend: "Backend",
+  ai: "AI / Automation",
+  "open-source": "Open Source",
+  other: "Other",
+};
+
+// Category-specific gradient for the visual zone
+const categoryGradient: Record<ProjectCategory, string> = {
+  mobile:
+    "linear-gradient(135deg, #00C6FF18 0%, #050810 60%), radial-gradient(ellipse at 20% 50%, #00C6FF22 0%, transparent 60%)",
+  ai: "linear-gradient(135deg, #7928CA18 0%, #050810 60%), radial-gradient(ellipse at 80% 20%, #7928CA25 0%, transparent 60%)",
+  backend:
+    "linear-gradient(135deg, #00ffaa14 0%, #050810 60%), radial-gradient(ellipse at 30% 70%, #00C6FF18 0%, transparent 60%)",
+  web: "linear-gradient(135deg, #3b82f618 0%, #050810 60%), radial-gradient(ellipse at 70% 30%, #00C6FF20 0%, transparent 55%)",
+  "open-source":
+    "linear-gradient(135deg, #f59e0b14 0%, #050810 60%), radial-gradient(ellipse at 50% 80%, #f59e0b18 0%, transparent 60%)",
+  other:
+    "linear-gradient(135deg, #6b728018 0%, #050810 60%), radial-gradient(ellipse at 50% 50%, #6b728020 0%, transparent 60%)",
+};
+
+const categoryAccent: Record<ProjectCategory, string> = {
+  mobile: "#00C6FF",
+  ai: "#7928CA",
+  backend: "#00ffaa",
+  web: "#3b82f6",
+  "open-source": "#f59e0b",
+  other: "#6b7280",
+};
+
+function ProjectVisualZone({
+  project,
+  index,
+}: {
+  project: ProjectItem;
+  index: number;
+}) {
+  const accent = categoryAccent[project.category];
+  return (
+    <div
+      className="relative overflow-hidden min-h-60 md:min-h-0"
+      style={{ background: categoryGradient[project.category] }}
+    >
+      {/* Grid overlay */}
+      <div
+        className="absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage: `linear-gradient(${accent}55 1px, transparent 1px), linear-gradient(90deg, ${accent}55 1px, transparent 1px)`,
+          backgroundSize: "32px 32px",
+        }}
+      />
+
+      {/* Ambient orb */}
+      <div
+        className="absolute rounded-full blur-3xl opacity-20"
+        style={{
+          background: accent,
+          width: "60%",
+          height: "60%",
+          top: "20%",
+          left: "20%",
+        }}
+      />
+
+      {/* Category label */}
+      <div className="absolute top-5 left-5">
+        <span
+          className="font-mono text-[0.62rem] tracking-[0.18em] uppercase px-2.5 py-1 rounded-full border"
+          style={{ color: accent, borderColor: `${accent}40`, background: `${accent}10` }}
+        >
+          {categoryLabel[project.category]}
+        </span>
+      </div>
+
+      {/* Large index number */}
+      <div
+        className="absolute bottom-4 right-6 font-mono font-bold leading-none select-none pointer-events-none"
+        style={{ fontSize: "5rem", color: `${accent}08` }}
+      >
+        {String(index + 1).padStart(2, "0")}
+      </div>
+
+      {/* Role badge */}
+      <div className="absolute bottom-5 left-5">
+        <span className="font-mono text-[0.6rem] tracking-wide text-white/30">
+          {project.role}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function FeaturedProjectCard({ project, index }: { project: ProjectItem; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px 0px" });
+  const isReversed = index % 2 === 1;
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 36 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.7, ease: EASE_CINEMATIC, delay: index * 0.08 }}
+      whileHover={{ y: -4, transition: { duration: 0.3, ease: "easeOut" } }}
+      className="group/card relative rounded-2xl border border-brand-border bg-brand-surface overflow-hidden transition-all duration-500 hover:border-(--brand-accent)/20 hover:shadow-[0_20px_60px_-12px_rgba(0,198,255,0.12)]"
+    >
+      <div className={`grid md:grid-cols-2 ${isReversed ? "md:[&>*:first-child]:order-last" : ""}`}>
+        {/* Visual zone */}
+        <ProjectVisualZone project={project} index={index} />
+
+        {/* Content zone */}
+        <div className="flex flex-col gap-5 p-7 md:p-9">
+          {/* Name + tagline */}
+          <div className="flex flex-col gap-2 flex-1">
+            <h3 className="heading-md text-brand-text leading-tight">{project.name}</h3>
+            <p className="text-sm font-medium text-(--brand-accent)/80 leading-snug">
+              {project.tagline}
+            </p>
+          </div>
+
+          {/* Description */}
+          <p className="text-sm leading-relaxed text-brand-text-secondary">
+            {project.description}
+          </p>
+
+          {/* Outcome callout */}
+          <div className="rounded-lg border border-(--brand-accent)/15 bg-(--brand-accent)/5 px-4 py-3">
+            <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-(--brand-accent)/60 mb-1">
+              Outcome
+            </p>
+            <p className="text-sm text-brand-text-secondary leading-relaxed">
+              {project.outcome}
+            </p>
+          </div>
+
+          {/* Stack */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.stack.map((tech) => (
+              <Tag key={tech} variant="subtle" size="sm">
+                {tech}
+              </Tag>
+            ))}
+          </div>
+
+          {/* Links */}
+          <div className="flex items-center gap-3 pt-1 border-t border-brand-border">
+            {project.repoUrl && project.repoUrl !== "#" && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-mono text-[0.68rem] tracking-wide uppercase text-brand-text-muted hover:text-brand-accent transition-colors duration-200"
+              >
+                <Code2 size={13} />
+                Source
+              </a>
+            )}
+            {project.liveUrl && project.liveUrl !== "#" && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-mono text-[0.68rem] tracking-wide uppercase text-brand-text-muted hover:text-brand-accent transition-colors duration-200"
+              >
+                <ExternalLink size={13} />
+                Live
+              </a>
+            )}
+            <span className="ml-auto opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
+              <ArrowUpRight size={14} className="text-(--brand-accent)/50" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function CompactProjectCard({ project }: { project: ProjectItem }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px 0px" });
+  const accent = categoryAccent[project.category];
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.55, ease: EASE_CINEMATIC }}
+      whileHover={{ y: -3, transition: { duration: 0.25 } }}
+      className="group/compact relative rounded-xl border border-brand-border bg-brand-surface p-6 flex flex-col gap-4 transition-all duration-300 hover:border-(--brand-accent)/20 hover:shadow-[0_8px_30px_-8px_rgba(0,198,255,0.1)]"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span
+          className="font-mono text-[0.6rem] tracking-[0.14em] uppercase"
+          style={{ color: accent }}
+        >
+          {categoryLabel[project.category]}
+        </span>
+        {project.repoUrl && project.repoUrl !== "#" && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brand-text-muted hover:text-brand-accent transition-colors duration-200"
+            aria-label="View repository"
+          >
+            <Code2 size={14} />
+          </a>
+        )}
+      </div>
+      <div>
+        <h3 className="heading-sm text-brand-text mb-1.5">{project.name}</h3>
+        <p className="text-sm text-brand-text-secondary leading-relaxed">{project.tagline}</p>
+      </div>
+      <div className="flex flex-wrap gap-1.5 mt-auto">
+        {project.stack.map((tech) => (
+          <Tag key={tech} variant="subtle" size="sm">
+            {tech}
+          </Tag>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+export function ProjectsSection() {
+  const featured = projects.filter((p) => p.featured);
+  const rest = projects.filter((p) => !p.featured);
+
+  return (
+    <section id="projects" className="section-padding border-t border-brand-border">
+      <div className="section-container">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: EASE_CINEMATIC }}
+          className="mb-4"
+        >
+          <SectionLabel>Work</SectionLabel>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: EASE_CINEMATIC, delay: 0.1 }}
+          className="mb-14"
+        >
+          <h2 className="heading-lg text-brand-text max-w-2xl">
+            Selected work,{" "}
+            <GradientText>built to last.</GradientText>
+          </h2>
+        </motion.div>
+
+        {/* Featured — editorial alternating layout */}
+        <div className="flex flex-col gap-5">
+          {featured.map((project, i) => (
+            <FeaturedProjectCard key={project.id} project={project} index={i} />
+          ))}
+        </div>
+
+        {/* Non-featured compact grid */}
+        {rest.length > 0 && (
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            {rest.map((project) => (
+              <CompactProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
