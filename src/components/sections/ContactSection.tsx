@@ -27,14 +27,14 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="section-padding border-t border-brand-border relative overflow-hidden"
+      className="section-padding entry-gallery relative overflow-hidden"
     >
       {/* Ambient base glow */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 90% 55% at 50% 100%, rgba(0,198,255,0.055) 0%, transparent 70%)",
+            "radial-gradient(ellipse 90% 55% at 50% 100%, rgba(0,198,255,0.08) 0%, transparent 70%)",
         }}
         aria-hidden="true"
       />
@@ -42,10 +42,28 @@ export function ContactSection() {
       <div className="section-container relative">
         {/* Header — centered */}
         <div ref={headRef} className="mb-20 text-center">
+          {/* Section Number — fade up */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={headInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
+            className="mb-4"
+          >
+            <span 
+              className="font-mono text-7xl font-bold select-none"
+              style={{ 
+                color: "transparent",
+                WebkitTextStroke: "1px rgba(0, 198, 255, 0.5)",
+              }}
+            >
+              08
+            </span>
+          </motion.div>
+
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={headInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: EASE_CINEMATIC }}
+            transition={{ duration: 0.6, ease: EASE_CINEMATIC, delay: 0.1 }}
             className="mb-4"
           >
             <SectionLabel>Contact</SectionLabel>
@@ -54,7 +72,7 @@ export function ContactSection() {
           <motion.h2
             initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
             animate={headInView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
-            transition={{ duration: 0.95, ease: EASE_CINEMATIC, delay: 0.1 }}
+            transition={{ duration: 0.95, ease: EASE_CINEMATIC, delay: 0.15 }}
             className="heading-lg text-brand-text max-w-3xl mx-auto"
           >
             Let&apos;s build something{" "}

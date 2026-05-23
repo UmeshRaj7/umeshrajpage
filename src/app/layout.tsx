@@ -3,6 +3,7 @@ import { inter, spaceGrotesk, jetbrainsMono } from "@/styles/fonts";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { BitMascot } from "@/components/shared/BitMascot";
 import "./globals.css";
 
 // ─── SEO Metadata ─────────────────────────────────────────────────
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050810",
+  themeColor: "#000000",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -95,6 +96,7 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <BitMascot />
       </body>
     </html>
   );

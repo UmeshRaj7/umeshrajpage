@@ -149,24 +149,46 @@ export function ReposSection() {
   const totalStars = getTotalStars(repos);
 
   return (
-    <section id="repos" className="section-padding border-t border-brand-border">
+    <section 
+      id="repos" 
+      className="entry-workshop section-breath-sm relative section-gradient-repos"
+    >
       <div className="section-container">
-        {/* Header */}
+        {/* Section Number — slides from left */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -60 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: EASE_CINEMATIC }}
+          transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
+          className="mb-4"
+        >
+          <span 
+            className="font-mono text-7xl font-bold select-none"
+            style={{ 
+              color: "transparent",
+              WebkitTextStroke: "1px rgba(59, 130, 246, 0.4)",
+            }}
+          >
+            05
+          </span>
+        </motion.div>
+
+        {/* Header — slides from left */}
+        <motion.div
+          initial={{ opacity: 0, x: -60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: EASE_CINEMATIC, delay: 0.1 }}
           className="mb-4"
         >
           <SectionLabel>Open Source</SectionLabel>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -60 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: EASE_CINEMATIC, delay: 0.1 }}
+          transition={{ duration: 0.6, ease: EASE_CINEMATIC, delay: 0.15 }}
           className="mb-4"
         >
           <h2 className="heading-lg text-brand-text max-w-2xl">

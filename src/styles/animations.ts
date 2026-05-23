@@ -201,3 +201,86 @@ export const blurIn: Variants = {
     transition: { duration: 0.75, ease: EASE_CINEMATIC },
   },
 };
+
+// ─── Section Rhythm Variants ─────────────────────────────────────
+// Drift: meditative, slow — for introspective rooms (About, Writing, Personal)
+export const driftIn: Variants = {
+  hidden: { opacity: 0, y: 48, filter: "blur(5px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 1.1, ease: EASE_CINEMATIC },
+  },
+};
+
+// Emerge: confident precision — for technical rooms (Skills showcase)
+export const emergeIn: Variants = {
+  hidden: { opacity: 0, scale: 0.97, y: 22 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { duration: 0.72, ease: EASE_CINEMATIC },
+  },
+};
+
+// ─── Directional Section Reveals ─────────────────────────────────
+export const slideFromLeft: Variants = {
+  hidden: { x: -100, opacity: 0 },
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.7, ease: EASE_CINEMATIC },
+  },
+};
+
+export const slideFromRight: Variants = {
+  hidden: { x: 100, opacity: 0 },
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.7, ease: EASE_CINEMATIC },
+  },
+};
+
+export const slideFromBottom: Variants = {
+  hidden: { y: 80, opacity: 0 },
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.65, ease: EASE_CINEMATIC },
+  },
+};
+
+export const scaleFromCenter: Variants = {
+  hidden: { scale: 0.85, opacity: 0 },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    transition: { duration: 0.6, ease: EASE_CINEMATIC },
+  },
+};
+
+// ─── Bit Mascot Animations ───────────────────────────────────────
+export const bitFloat: Variants = {
+  animate: {
+    y: [0, -8, 0],
+    transition: { duration: 3, repeat: Infinity, ease: "easeInOut" },
+  },
+};
+
+export const bitBlink: Variants = {
+  open: { scaleY: 1 },
+  closed: { scaleY: 0.1, transition: { duration: 0.1 } },
+};
+
+// ─── Glitch Effect ───────────────────────────────────────────────
+export const glitchShake: Variants = {
+  idle: { x: 0, opacity: 1 },
+  glitch: {
+    x: [0, -3, 3, -2, 2, 0],
+    opacity: [1, 0.8, 1, 0.9, 1],
+    transition: { duration: 0.3, ease: "linear" },
+  },
+};

@@ -1,248 +1,316 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { useRef, useEffect } from "react";
+import type { ReactNode } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useMousePosition } from "@/hooks/useMousePosition";
 import { profile } from "@/data/profile";
-import { GradientText } from "@/components/shared/GradientText";
-import { GridBackground } from "@/components/shared/GridBackground";
-import { Tag } from "@/components/shared/Tag";
 import { Scene } from "@/components/three/Scene";
-import {
-  EASE_CINEMATIC,
-  staggerContainerSlow,
-  staggerItem,
-} from "@/styles/animations";
+import { TextScramble } from "@/components/shared/TextScramble";
+import { MaskedPortrait } from "@/components/shared/MaskedPortrait";
+import { EASE_CINEMATIC, EASE_SMOOTH } from "@/styles/animations";
 
-// Identity roles shown as premium tags
-const identityRoles = [
-  "Technical Architect",
-  "AI-First Engineer",
-  "Product Builder",
-  "Team Leader",
-] as const;
-
-// Headline text for cinematic word-by-word reveal
-const headlineLines = [
-  { text: "I build systems", highlight: false },
-  { text: "that think ahead", highlight: false },
-  { text: "and move fast.", highlight: true },
-];
+// Name split for cinematic stacked typography
+const NAME_LINES = ["UMESH", "RAJ", "REDDY"] as const;
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
-  const containerRef = useRef<HTMLElement>(null);
-  const mouse = useMousePosition();
+  const sectionRef = useRef<HTMLElement>(null);
 
-  // Parallax on scroll for depth
+  // ── Scroll-driven content exit ──────────────────────────────────
   const { scrollYProgress } = useScroll({
-    target: containerRef,
+    target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const yBg = useTransform(scrollYProgress, [0, 1], [0, 150]);
-  const opacityBg = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const contentScale   = useTransform(scrollYProgress, [0, 0.6], [1, 0.96]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0.3]);
+  // No blur on scroll - keeps content sharp
+  const bgY            = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const bgOpacity      = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
-  // Subtle cursor-aware parallax for glow orbs
-  const glowX = prefersReducedMotion ? 0 : mouse.normalised.x * 15;
-  const glowY = prefersReducedMotion ? 0 : mouse.normalised.y * 10;
+  // ── Cursor MotionValues → spring-smoothed ──────────────────────
+  const rawGlowX = useMotionValue(0);
+  const rawGlowY = useMotionValue(0);
+  const rawTiltX = useMotionValue(0);
+  const rawTiltY = useMotionValue(0);
+
+  // Orbs: very soft spring (slow, dreamy drift)
+  const glowX = useSpring(rawGlowX, { stiffness: 22, damping: 38 });
+  const glowY = useSpring(rawGlowY, { stiffness: 22, damping: 38 });
+  // Name tilt: slightly snappier spring (feels responsive but weighted)
+  const tiltX = useSpring(rawTiltX, { stiffness: 55, damping: 28 });
+  const tiltY = useSpring(rawTiltY, { stiffness: 55, damping: 28 });
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const update = (e: MouseEvent) => {
+      // Normalise to [-1, 1]: nx left→right, ny bottom→top
+      const nx =  (e.clientX / window.innerWidth)  * 2 - 1;
+      const ny = -((e.clientY / window.innerHeight) * 2 - 1);
+      rawGlowX.set(nx * 22);
+      rawGlowY.set(ny * 15);
+      rawTiltX.set(-ny * 2.5); // rotateX: looking up tilts forward
+      rawTiltY.set( nx * 3);   // rotateY: mouse right tilts right
+    };
+    window.addEventListener("mousemove", update, { passive: true });
+    return () => window.removeEventListener("mousemove", update);
+  }, [prefersReducedMotion, rawGlowX, rawGlowY, rawTiltX, rawTiltY]);
 
   return (
     <section
-      ref={containerRef}
+      ref={sectionRef}
       id="hero"
-      className="relative min-h-dvh flex flex-col items-center justify-center px-6 pt-24 pb-20 overflow-hidden"
+      className="relative min-h-dvh overflow-hidden"
     >
-      {/* ─── Background layers ─────────────────────────────────── */}
+      {/* ── Background: deep atmosphere ──────────────────────────── */}
       <motion.div
-        className="absolute inset-0"
-        style={{ y: prefersReducedMotion ? 0 : yBg, opacity: prefersReducedMotion ? 1 : opacityBg }}
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          y:       prefersReducedMotion ? 0 : bgY,
+          opacity: prefersReducedMotion ? 1 : bgOpacity,
+        }}
       >
-        <GridBackground className="absolute inset-0" fadeBottom fadeTop={false} />
-        <Scene className="absolute inset-0" />
+        {/* Three.js particle depth field */}
+        <Scene className="absolute inset-0 opacity-45" />
 
-        {/* Primary ambient glow — cursor-reactive */}
+        {/* Cyan orb — upper-left quadrant, very large, slow */}
         <motion.div
-          className="absolute top-1/2 left-1/2 w-[700px] h-[400px] rounded-full pointer-events-none"
+          className="absolute rounded-full"
           style={{
-            x: "-50%",
-            y: "-50%",
+            top:    "-10%",
+            left:   "-20%",
+            width:  "75vw",
+            height: "75vw",
             translateX: glowX,
             translateY: glowY,
           }}
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.8, ease: EASE_CINEMATIC, delay: 0.3 }}
+          transition={{ duration: 4, ease: EASE_CINEMATIC, delay: 0.2 }}
         >
           <div className="w-full h-full ambient-glow-cyan" />
         </motion.div>
 
-        {/* Secondary violet glow — offset, slower cursor response */}
+        {/* Violet orb — lower-right, slower response */}
         <motion.div
-          className="absolute top-[35%] left-[60%] w-[500px] h-[350px] rounded-full pointer-events-none"
+          className="absolute rounded-full"
           style={{
-            x: "-50%",
-            y: "-50%",
-            translateX: glowX * 0.5,
-            translateY: glowY * 0.5,
+            bottom: "-15%",
+            right:  "-15%",
+            width:  "60vw",
+            height: "60vw",
+            translateX: glowX,
+            translateY: glowY,
           }}
-          initial={{ opacity: 0, scale: 0.7 }}
-          animate={{ opacity: 0.7, scale: 1 }}
-          transition={{ duration: 2.2, ease: EASE_CINEMATIC, delay: 0.6 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 0.85, scale: 1 }}
+          transition={{ duration: 5, ease: EASE_CINEMATIC, delay: 0.5 }}
         >
           <div className="w-full h-full ambient-glow-violet" />
         </motion.div>
+
+        {/* Bottom dissolve — blends seamlessly into next section */}
+        <div
+          className="absolute bottom-0 left-0 right-0 h-56 pointer-events-none"
+          style={{ background: "linear-gradient(to bottom, transparent 0%, var(--brand-bg) 100%)" }}
+        />
       </motion.div>
 
-      {/* ─── Hero content ──────────────────────────────────────── */}
+      {/* ── Content: left-anchored, lower-third composition ──────── */}
       <motion.div
-        className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center"
-        variants={staggerContainerSlow}
-        initial="hidden"
-        animate="visible"
+        className="relative z-10 flex flex-col min-h-dvh"
+        style={
+          prefersReducedMotion
+            ? {}
+            : { scale: contentScale, opacity: contentOpacity }
+        }
       >
-        {/* Status indicator */}
-        <motion.div variants={staggerItem} className="mb-6">
-          <StatusIndicator available={profile.available} />
-        </motion.div>
+        {/* Upper breathing room — intentional empty space */}
+        <div className="flex-1" style={{ minHeight: "18vh" }} />
 
-        {/* Identity role tags */}
-        <motion.div
-          variants={staggerItem}
-          className="flex flex-wrap justify-center gap-2 mb-8"
+        {/* ── Name + meta ──────────────────────────────────────── */}
+        <div
+          className="pb-20 md:pb-24"
+          style={{ paddingInlineStart: "clamp(1.5rem, 8vw, 9rem)" }}
         >
-          {identityRoles.map((role) => (
-            <Tag key={role} variant="accent" size="sm">
-              {role}
-            </Tag>
-          ))}
-        </motion.div>
+          {/* 3D perspective container for name tilt */}
+          <div style={{ perspective: "1400px" }}>
+            <motion.div
+              className="mb-6 md:mb-8"
+              style={prefersReducedMotion ? {} : { rotateX: tiltX, rotateY: tiltY }}
+            >
+              <h1
+                className="font-display font-bold select-none"
+                style={{
+                  fontSize:      "clamp(2.5rem, 11vw, 9rem)",
+                  lineHeight:    0.9,
+                  letterSpacing: "-0.03em",
+                  color: "var(--brand-text)",
+                  textShadow: "0 0 80px rgba(0, 198, 255, 0.3), 0 0 120px rgba(121, 40, 202, 0.2)",
+                }}
+              >
+                {NAME_LINES.map((name, i) => (
+                  <span key={name} className="block">
+                    <TextScramble
+                      text={name}
+                      delay={800 + i * 600} // Staggered: 0.8s, 1.4s, 2.0s
+                      duration={1200}
+                      className="font-display font-bold"
+                    />
+                  </span>
+                ))}
+              </h1>
+            </motion.div>
+          </div>
 
-        {/* Cinematic headline */}
-        <motion.h1
-          className="heading-xl text-[var(--brand-text)] mb-6"
-          variants={staggerItem}
-        >
-          {headlineLines.map((line, i) => (
-            <span key={i} className="block">
-              {line.highlight ? (
-                <GradientText>{line.text}</GradientText>
-              ) : (
-                line.text
-              )}
-            </span>
-          ))}
-        </motion.h1>
+          {/* Role title — appears after 0.8s hold following name reveal */}
+          <motion.p
+            className="label-mono text-brand-text-secondary mb-10"
+            style={{ letterSpacing: "0.18em" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{
+              duration: 0.9,
+              ease:     EASE_SMOOTH,
+              // name line 3 ends at ~2.4s; hold 0.8s = 3.2s
+              delay: prefersReducedMotion ? 0.3 : 3.2,
+            }}
+          >
+            {profile.title.replace("&", "·")}
+          </motion.p>
 
-        {/* Tagline */}
-        <motion.p
-          variants={staggerItem}
-          className="text-lg md:text-xl text-[var(--brand-text-secondary)] max-w-2xl leading-relaxed mb-10"
-        >
-          {profile.tagline}
-        </motion.p>
+          {/* Single CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.7,
+              ease:     EASE_CINEMATIC,
+              delay:    prefersReducedMotion ? 0.5 : 4.2,
+            }}
+          >
+            <HeroCTA href="#contact">Get in Touch</HeroCTA>
+          </motion.div>
+        </div>
 
-        {/* CTA buttons */}
-        <motion.div
-          variants={staggerItem}
-          className="flex items-center gap-4 flex-wrap justify-center"
-        >
-          <HeroButton href="#projects" variant="primary">
-            View Projects
-          </HeroButton>
-          <HeroButton href="#contact" variant="outline">
-            Get in Touch
-          </HeroButton>
-        </motion.div>
+        {/* Lower breathing room */}
+        <div style={{ flexShrink: 0, height: "clamp(2rem, 4vh, 5rem)" }} />
       </motion.div>
 
-      {/* ─── Scroll indicator ──────────────────────────────────── */}
+      {/* ── Masked Portrait — right side with hover reveal ───────── */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2, duration: 0.8, ease: EASE_CINEMATIC }}
+        className="hidden lg:block absolute top-1/2 right-[5%] -translate-y-1/2 z-20"
+        initial={{ opacity: 0, x: 60, scale: 0.9 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{
+          duration: 1.2,
+          ease: EASE_CINEMATIC,
+          delay: prefersReducedMotion ? 0.5 : 3.8,
+        }}
+        style={{
+          translateX: prefersReducedMotion ? 0 : glowX,
+          translateY: prefersReducedMotion ? "-50%" : glowY,
+        }}
       >
-        <span className="label-mono text-[var(--brand-text-muted)]">Scroll</span>
+        <MaskedPortrait
+          maskedSrc="/images/portrait-masked.svg"
+          revealedSrc="/images/portrait-revealed.svg"
+          alt="Umesh Raj"
+          width={380}
+          height={480}
+          revealSize={100}
+          className="rounded-2xl"
+        />
+      </motion.div>
+
+      {/* ── Scroll indicator: right edge, vertical ───────────────── */}
+      <motion.div
+        aria-hidden="true"
+        className="absolute bottom-10 right-8 md:right-12 flex flex-col items-center gap-3"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{
+          duration: 0.8,
+          ease:     EASE_SMOOTH,
+          delay:    prefersReducedMotion ? 0.7 : 5.2,
+        }}
+      >
         <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          className="w-px bg-linear-to-b from-transparent via-brand-text-muted to-transparent"
+          style={{ height: "3rem" }}
+          animate={{ scaleY: [1, 0.3, 1], opacity: [0.4, 1, 0.4] }}
+          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <span
+          className="label-mono text-brand-text-muted"
+          style={{ writingMode: "vertical-lr" }}
         >
-          <ArrowDown className="w-4 h-4 text-[var(--brand-text-muted)]" />
-        </motion.div>
+          Scroll
+        </span>
       </motion.div>
     </section>
   );
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   Sub-components
+   HeroCTA — minimal arrow-circle button
 ───────────────────────────────────────────────────────────────── */
 
-interface StatusIndicatorProps {
-  available: boolean;
-}
-
-function StatusIndicator({ available }: StatusIndicatorProps) {
-  return (
-    <div
-      className={cn(
-        "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium tracking-wide",
-        "bg-[rgba(0,198,255,0.04)] border-[rgba(0,198,255,0.15)]",
-        "text-[var(--brand-accent)]"
-      )}
-    >
-      <span className="relative flex h-2 w-2">
-        <span
-          className={cn(
-            "absolute inline-flex h-full w-full rounded-full opacity-75",
-            available ? "bg-[var(--brand-accent)] animate-ping" : "bg-[var(--brand-text-muted)]"
-          )}
-        />
-        <span
-          className={cn(
-            "relative inline-flex rounded-full h-2 w-2",
-            available ? "bg-[var(--brand-accent)]" : "bg-[var(--brand-text-muted)]"
-          )}
-        />
-      </span>
-      {available ? "Available for opportunities" : "Currently engaged"}
-    </div>
-  );
-}
-
-interface HeroButtonProps {
-  children: React.ReactNode;
+interface HeroCtaProps {
   href: string;
-  variant: "primary" | "outline";
+  children: ReactNode;
 }
 
-function HeroButton({ children, href, variant }: HeroButtonProps) {
-  const baseClasses =
-    "relative px-7 py-3.5 rounded-xl text-sm font-semibold transition-all duration-300 overflow-hidden";
-
-  const variantClasses =
-    variant === "primary"
-      ? "bg-[var(--brand-accent)] text-[var(--brand-bg)] hover:shadow-[0_0_32px_rgba(0,198,255,0.35)] hover:scale-[1.03] active:scale-[0.98]"
-      : "border border-[var(--brand-border)] text-[var(--brand-text-secondary)] hover:border-[var(--brand-accent)] hover:text-[var(--brand-accent)] hover:bg-[rgba(0,198,255,0.04)] active:scale-[0.98]";
-
+function HeroCTA({ href, children }: HeroCtaProps) {
   return (
-    <motion.a
+    <a
       href={href}
-      className={cn(baseClasses, variantClasses)}
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.97 }}
-      transition={{ duration: 0.2, ease: EASE_CINEMATIC }}
-    >
-      {variant === "primary" && (
-        <span
-          className="absolute inset-0 shimmer-effect pointer-events-none"
-          aria-hidden="true"
-        />
+      className={cn(
+        "group inline-flex items-center gap-4",
+        "text-sm font-medium tracking-[0.12em] uppercase",
+        "text-brand-text-secondary hover:text-brand-text",
+        "transition-colors duration-300",
+        "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
       )}
-      <span className="relative z-10">{children}</span>
-    </motion.a>
+    >
+      {/* Arrow circle */}
+      <span
+        className={cn(
+          "relative flex items-center justify-center shrink-0",
+          "w-12 h-12 rounded-full",
+          "border border-brand-border",
+          "bg-[rgba(0,198,255,0.03)]",
+          "group-hover:border-[rgba(0,198,255,0.4)]",
+          "group-hover:bg-[rgba(0,198,255,0.08)]",
+          "transition-all duration-300"
+        )}
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 14 14"
+          fill="none"
+          aria-hidden="true"
+          className="group-hover:translate-x-0.5 transition-transform duration-300"
+        >
+          <path
+            d="M3 7H11M8 4L11 7L8 10"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+      <span>{children}</span>
+    </a>
   );
 }

@@ -1,0 +1,63 @@
+<svg width="400" height="500" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="revealBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0B0F1A"/>
+      <stop offset="100%" style="stop-color:#162033"/>
+    </linearGradient>
+    <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4a574"/>
+      <stop offset="100%" style="stop-color:#c49a6c"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00C6FF"/>
+      <stop offset="100%" style="stop-color:#7928CA"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="500" fill="url(#revealBg)"/>
+  
+  <!-- Ambient glow -->
+  <ellipse cx="200" cy="200" rx="150" ry="150" fill="url(#accentGrad)" opacity="0.1"/>
+  
+  <!-- Head silhouette (placeholder for real photo) -->
+  <ellipse cx="200" cy="150" rx="75" ry="90" fill="url(#skinTone)" opacity="0.8"/>
+  
+  <!-- Hair -->
+  <ellipse cx="200" cy="90" rx="70" ry="50" fill="#1a1a2e"/>
+  <path d="M130 100 Q130 60 200 50 Q270 60 270 100" fill="#1a1a2e"/>
+  
+  <!-- Eyes -->
+  <ellipse cx="170" cy="145" rx="12" ry="8" fill="#fff"/>
+  <ellipse cx="230" cy="145" rx="12" ry="8" fill="#fff"/>
+  <circle cx="170" cy="145" r="5" fill="#3d2314"/>
+  <circle cx="230" cy="145" r="5" fill="#3d2314"/>
+  <circle cx="171" cy="144" r="2" fill="#fff"/>
+  <circle cx="231" cy="144" r="2" fill="#fff"/>
+  
+  <!-- Eyebrows -->
+  <path d="M150 130 Q170 125 190 130" stroke="#1a1a2e" stroke-width="3" fill="none"/>
+  <path d="M210 130 Q230 125 250 130" stroke="#1a1a2e" stroke-width="3" fill="none"/>
+  
+  <!-- Nose -->
+  <path d="M200 150 L200 175 Q195 180 200 182 Q205 180 200 175" stroke="url(#skinTone)" stroke-width="2" fill="none" opacity="0.5"/>
+  
+  <!-- Mouth -->
+  <path d="M175 200 Q200 210 225 200" stroke="#a67c5b" stroke-width="2" fill="none"/>
+  
+  <!-- Shoulders/suit -->
+  <path d="M80 500 L80 350 Q80 290 200 270 Q320 290 320 350 L320 500" fill="#1a1a2e"/>
+  
+  <!-- Suit lapels -->
+  <path d="M200 270 L160 320 L160 400" stroke="#00C6FF" stroke-width="1" fill="none" opacity="0.3"/>
+  <path d="M200 270 L240 320 L240 400" stroke="#00C6FF" stroke-width="1" fill="none" opacity="0.3"/>
+  
+  <!-- Tie/accent -->
+  <path d="M200 275 L190 320 L200 400 L210 320 Z" fill="url(#accentGrad)" opacity="0.6"/>
+  
+  <!-- Corner accents -->
+  <path d="M0 30 L0 0 L30 0" stroke="url(#accentGrad)" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M370 0 L400 0 L400 30" stroke="url(#accentGrad)" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M400 470 L400 500 L370 500" stroke="url(#accentGrad)" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M30 500 L0 500 L0 470" stroke="url(#accentGrad)" stroke-width="2" fill="none" opacity="0.5"/>
+</svg>

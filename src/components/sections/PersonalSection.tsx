@@ -109,35 +109,53 @@ export function PersonalSection() {
   return (
     <section
       id="personal"
-      className="section-padding border-t border-[var(--brand-border)]"
+      className="entry-private section-breath-lg relative section-gradient-personal"
     >
       <div className="section-container">
         {/* Header */}
         <div ref={headRef} className="mb-16">
+          {/* Section Number — scales from center */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={headInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: EASE_CINEMATIC }}
-            className="mb-4"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={headInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
+            className="mb-4 text-center"
+          >
+            <span 
+              className="font-mono text-7xl font-bold select-none"
+              style={{ 
+                color: "transparent",
+                WebkitTextStroke: "1px rgba(20, 184, 166, 0.4)",
+              }}
+            >
+              07
+            </span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={headInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.6, ease: EASE_CINEMATIC, delay: 0.1 }}
+            className="mb-4 text-center"
           >
             <SectionLabel>Outside the Code</SectionLabel>
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 22 }}
-            animate={headInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.75, ease: EASE_CINEMATIC, delay: 0.1 }}
-            className="heading-lg max-w-2xl text-[var(--brand-text)]"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={headInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.75, ease: EASE_CINEMATIC, delay: 0.15 }}
+            className="heading-lg max-w-2xl mx-auto text-center text-[var(--brand-text)]"
           >
             Engineering is what I do.{" "}
             <span className="text-gradient-primary">Curiosity is who I am.</span>
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={headInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.7, ease: EASE_CINEMATIC, delay: 0.22 }}
-            className="mt-4 max-w-xl leading-relaxed text-[var(--brand-text-secondary)]"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={headInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.7, ease: EASE_CINEMATIC, delay: 0.2 }}
+            className="mt-4 max-w-xl mx-auto text-center leading-relaxed text-[var(--brand-text-secondary)]"
           >
             A few things that live outside the terminal — and shape how I think
             inside it.

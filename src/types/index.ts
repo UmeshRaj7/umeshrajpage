@@ -162,3 +162,17 @@ export interface Persona {
   tagline: string;
   focusSections: string[];
 }
+
+// ─── Education ───────────────────────────────────────────────────
+export interface Education {
+  id: string;
+  degree: string;
+  shortName: string;
+  institution: string;
+  location: string;
+  duration: string;
+  grade: string;
+  percentage: number;
+  description: string;
+  highlights: string[];
+}

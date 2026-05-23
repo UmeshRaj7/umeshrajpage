@@ -1,0 +1,39 @@
+<svg width="600" height="800" viewBox="0 0 600 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="growthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7928CA"/>
+      <stop offset="100%" style="stop-color:#FF0080"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="600" height="800" fill="#050810"/>
+  
+  <!-- Neural network pattern -->
+  <g opacity="0.2">
+    <!-- Nodes -->
+    <circle cx="150" cy="200" r="20" fill="url(#growthGrad)"/>
+    <circle cx="300" cy="150" r="25" fill="url(#growthGrad)"/>
+    <circle cx="450" cy="200" r="20" fill="url(#growthGrad)"/>
+    <circle cx="100" cy="400" r="15" fill="url(#growthGrad)"/>
+    <circle cx="250" cy="350" r="30" fill="url(#growthGrad)"/>
+    <circle cx="400" cy="380" r="25" fill="url(#growthGrad)"/>
+    <circle cx="500" cy="400" r="15" fill="url(#growthGrad)"/>
+    <circle cx="200" cy="550" r="20" fill="url(#growthGrad)"/>
+    <circle cx="350" cy="500" r="25" fill="url(#growthGrad)"/>
+    <circle cx="450" cy="580" r="20" fill="url(#growthGrad)"/>
+    
+    <!-- Connections -->
+    <line x1="150" y1="200" x2="300" y2="150" stroke="url(#growthGrad)" stroke-width="1"/>
+    <line x1="300" y1="150" x2="450" y2="200" stroke="url(#growthGrad)" stroke-width="1"/>
+    <line x1="150" y1="200" x2="250" y2="350" stroke="url(#growthGrad)" stroke-width="1"/>
+    <line x1="450" y1="200" x2="400" y2="380" stroke="url(#growthGrad)" stroke-width="1"/>
+    <line x1="250" y1="350" x2="350" y2="500" stroke="url(#growthGrad)" stroke-width="1"/>
+    <line x1="400" y1="380" x2="350" y2="500" stroke="url(#growthGrad)" stroke-width="1"/>
+  </g>
+  
+  <!-- Central ascending arrow/tree -->
+  <path d="M300 700 L300 300 L250 350 M300 300 L350 350 M300 400 L230 450 M300 400 L370 450 M300 500 L260 530 M300 500 L340 530" stroke="url(#growthGrad)" stroke-width="3" fill="none" opacity="0.6"/>
+  
+  <!-- Crown/achievement symbol -->
+  <path d="M240 280 L300 200 L360 280 L340 280 L300 230 L260 280 Z" fill="url(#growthGrad)" opacity="0.5"/>
+</svg>

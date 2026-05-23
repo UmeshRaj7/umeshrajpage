@@ -130,24 +130,46 @@ function ArticleRow({ article, index }: { article: ArticleItem; index: number })
 
 export function WritingSection() {
   return (
-    <section id="writing" className="section-padding border-t border-brand-border">
+    <section 
+      id="writing" 
+      className="entry-library section-padding relative section-gradient-writing"
+    >
       <div className="section-container">
-        {/* Header */}
+        {/* Section Number — slides from right */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: 60 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: EASE_CINEMATIC }}
+          transition={{ duration: 0.7, ease: EASE_CINEMATIC }}
+          className="mb-4 text-right"
+        >
+          <span 
+            className="font-mono text-7xl font-bold select-none"
+            style={{ 
+              color: "transparent",
+              WebkitTextStroke: "1px rgba(236, 72, 153, 0.4)",
+            }}
+          >
+            06
+          </span>
+        </motion.div>
+
+        {/* Header — slides from right */}
+        <motion.div
+          initial={{ opacity: 0, x: 60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: EASE_CINEMATIC, delay: 0.1 }}
           className="mb-4"
         >
           <SectionLabel>Writing</SectionLabel>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: 60, filter: "blur(8px)" }}
+          whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: EASE_CINEMATIC, delay: 0.1 }}
+          transition={{ duration: 1.0, ease: EASE_CINEMATIC, delay: 0.15 }}
           className="mb-14"
         >
           <h2 className="heading-lg text-brand-text max-w-2xl">

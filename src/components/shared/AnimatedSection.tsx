@@ -1,17 +1,49 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { fadeInUp, staggerContainer } from "@/styles/animations";
+import { motion, useInView, type Variants } from "framer-motion";
+import {
+  fadeInUp,
+  staggerContainer,
+  blurIn,
+  driftIn,
+  emergeIn,
+  scaleIn,
+  maskRevealX,
+  slideFromLeft,
+  slideFromRight,
+  slideFromBottom,
+  scaleFromCenter,
+} from "@/styles/animations";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
+
+// Each variant tells a different story — choose based on section character
+type RevealVariant = 
+  | "rise" | "drift" | "emerge" | "blur" | "scale" | "wipe"
+  | "left" | "right" | "bottom" | "center";
+
+const VARIANT_MAP: Record<RevealVariant, Variants> = {
+  rise:   fadeInUp,        // default — gentle lift from below
+  drift:  driftIn,         // slow meditative blur + rise (introspective)
+  emerge: emergeIn,        // confident scale + rise (technical / showcase)
+  blur:   blurIn,          // reveal from blur (cinematic)
+  scale:  scaleIn,         // scale in from slightly smaller
+  wipe:   maskRevealX,     // horizontal mask reveal (editorial)
+  left:   slideFromLeft,   // slide from left
+  right:  slideFromRight,  // slide from right
+  bottom: slideFromBottom, // slide from bottom
+  center: scaleFromCenter, // scale from center
+};
 
 interface AnimatedSectionProps {
   children: React.ReactNode;
   className?: string;
+  /** Which entry character to use */
+  variant?: RevealVariant;
   /** Extra delay before animation starts (seconds) */
   delay?: number;
-  /** Use stagger container variant instead of fadeInUp */
+  /** Use stagger container variant instead (ignores variant) */
   stagger?: boolean;
   /** Trigger only once when entering viewport */
   once?: boolean;
@@ -24,6 +56,7 @@ interface AnimatedSectionProps {
 export function AnimatedSection({
   children,
   className,
+  variant = "rise",
   delay = 0,
   stagger = false,
   once = true,
@@ -46,7 +79,7 @@ export function AnimatedSection({
     );
   }
 
-  const variants = stagger ? staggerContainer : fadeInUp;
+  const variants = stagger ? staggerContainer : VARIANT_MAP[variant];
   const MotionTag = motion.create(Tag);
 
   return (
@@ -75,3 +108,5 @@ export function AnimatedStaggerSection({
     </AnimatedSection>
   );
 }
+
+

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { SectionLabel } from "@/components/shared/SectionLabel";
 import { GradientText } from "@/components/shared/GradientText";
+import { GlossyCard } from "@/components/shared/GlossyCard";
 import { skillGroups } from "@/data/skills";
 import { EASE_CINEMATIC } from "@/styles/animations";
 import type { SkillGroup, SkillLevel } from "@/types";
@@ -170,24 +171,46 @@ function SkillDomainCard({ group, index }: { group: SkillGroup; index: number })
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="section-padding border-t border-brand-border">
+    <section 
+      id="skills" 
+      className="entry-architecture section-padding relative section-gradient-skills"
+    >
       <div className="section-container">
-        {/* Header */}
+        {/* Section Number */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: EASE_CINEMATIC }}
+          transition={{ duration: 0.6, ease: EASE_CINEMATIC }}
+          className="mb-4"
+        >
+          <span 
+            className="font-mono text-7xl font-bold select-none"
+            style={{ 
+              color: "transparent",
+              WebkitTextStroke: "1px rgba(16, 185, 129, 0.4)",
+            }}
+          >
+            02
+          </span>
+        </motion.div>
+
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: EASE_CINEMATIC, delay: 0.1 }}
           className="mb-4"
         >
           <SectionLabel>Strengths</SectionLabel>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 40, filter: "blur(6px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: EASE_CINEMATIC, delay: 0.1 }}
+          transition={{ duration: 0.85, ease: EASE_CINEMATIC, delay: 0.15 }}
           className="mb-14"
         >
           <h2 className="heading-lg text-brand-text max-w-2xl">
