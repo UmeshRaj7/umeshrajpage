@@ -207,7 +207,7 @@ export function HeroSection() {
 
       {/* ── Masked Portrait — right side with hover reveal ───────── */}
       <motion.div
-        className="hidden lg:block absolute top-1/2 right-[5%] -translate-y-1/2 z-20"
+        className="hidden lg:block absolute top-[58%] right-[5%] z-20"
         initial={{ opacity: 0, x: 60, scale: 0.9 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         transition={{
@@ -218,11 +218,12 @@ export function HeroSection() {
         style={{
           translateX: prefersReducedMotion ? 0 : glowX,
           translateY: prefersReducedMotion ? "-50%" : glowY,
+          marginTop: "-380px",
         }}
       >
         <MaskedPortrait
-          maskedSrc="/images/portrait-masked.svg"
-          revealedSrc="/images/portrait-revealed.svg"
+          maskedSrc="/images/portrait-masked.png"
+          revealedSrc="/images/revealed-croppeddd.png"
           alt="Umesh Raj"
           width={380}
           height={480}

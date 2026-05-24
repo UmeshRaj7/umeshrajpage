@@ -14,8 +14,8 @@ export const personalItems: PersonalItem[] = [
     category: "Cinema",
     icon: "🎬",
     items: [
-      "Deep appreciation for slow cinema and long takes",
-      "Favourites: Villeneuve, Nolan, Kubrick, Parasite",
+      "Deep appreciation for cinematic storytelling and visual language",
+      "Favourites:  Nolan, Finch, Interstellar, Dune, all Indian films",
       "Film as the closest medium to architecture — structure and emotion",
     ],
   },
@@ -24,19 +24,17 @@ export const personalItems: PersonalItem[] = [
     icon: "⚡",
     items: [
       "Cricket — more strategy than most people give it credit for",
-      "Distance running as meditation",
-      "Football: the geometry of movement fascinates me",
+      "Indoor games - carrom, and the occasional board game night",
     ],
   },
   {
     category: "Curious About",
     icon: "🔭",
     items: [
+      "Cosmology and universe, nature of time, quantum world, nature of reality",
       "The intersection of AI and human creativity",
       "How great products get built in constraints",
-      "Philosophy of mind and consciousness",
-      "Why some cities feel alive and others don't",
-    ],
+      "Philosophy of mind and consciousness"    ],
   },
   {
     category: "Building Toward",

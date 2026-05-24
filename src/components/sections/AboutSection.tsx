@@ -44,7 +44,7 @@ export function AboutSection() {
     >
       <div className="section-container relative z-10">
         {/* ── Section Number ──────────────────────────────────── */}
-        <AnimatedSection variant="left" className="mb-4">
+        <AnimatedSection variant="rise" className="mb-4">
           <span 
             className="font-mono text-7xl font-bold select-none"
             style={{ 
@@ -57,15 +57,15 @@ export function AboutSection() {
         </AnimatedSection>
 
         {/* ── Label ──────────────────────────────────────────── */}
-        <AnimatedSection variant="left" className="mb-8">
+        <AnimatedSection variant="rise" className="mb-8">
           <SectionLabel>Identity</SectionLabel>
         </AnimatedSection>
 
         {/* ── Photo with Shatter Effect ─────────────────────── */}
-        <AnimatedSection variant="left" className="mb-14 hidden lg:block">
+        <AnimatedSection variant="rise" className="mb-14 hidden lg:block">
           <div className="relative w-fit">
             <ShatterImage
-              src="/images/identity-photo.svg"
+              src="/images/umesh-raj-identity.jpg"
               alt="Umesh Raj - Technical Architect"
               width={280}
               height={350}
@@ -83,7 +83,7 @@ export function AboutSection() {
         {/* ── Two-column layout ──────────────────────────────── */}
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-20 xl:gap-24">
           {/* Left: bio + stats — slides from left warmly ────── */}
-          <AnimatedSection variant="left" className="flex flex-col gap-8">
+          <AnimatedSection variant="rise" className="flex flex-col gap-8">
             <h2 className="heading-lg text-[var(--brand-text)]">
               The kind of engineer who{" "}
               <GradientText>does more than ship.</GradientText>
@@ -130,7 +130,7 @@ export function AboutSection() {
 
           {/* Right: capability grid — emerges with confidence ─ */}
           <AnimatedSection
-            variant="left"
+            variant="rise"
             delay={0.2}
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 content-start"
           >

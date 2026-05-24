@@ -69,6 +69,9 @@ export interface ProjectItem {
   stack: string[];
   category: ProjectCategory;
   image?: string;
+  androidUrl?: string;
+  iosUrl?: string;
+  webUrl?: string;
   liveUrl?: string;
   repoUrl?: string;
   featured: boolean;
@@ -151,6 +154,15 @@ export interface Capability {
 export interface Stat {
   value: string;
   label: string;
+}
+
+// ─── Certifications ──────────────────────────────────────────────
+export interface Certification {
+  id: string;
+  name: string;
+  issuer: string;
+  year: string;
+  url?: string;
 }
 
 // ─── Persona Mode (Lens) ─────────────────────────────────────────

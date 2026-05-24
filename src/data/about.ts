@@ -40,8 +40,9 @@ export const capabilities: Capability[] = [
 ];
 
 export const aboutStats: Stat[] = [
-  { value: "7+", label: "Years engineering" },
+  { value: "9+", label: "Years engineering" },
+  { value:"10+", label:"Apps shipped"},
   { value: "3", label: "Core domains" },
   { value: "10+", label: "Engineers mentored" },
-  { value: "1M+", label: "Users impacted" },
+  { value: "3M+", label: "Users impacted" },
 ];

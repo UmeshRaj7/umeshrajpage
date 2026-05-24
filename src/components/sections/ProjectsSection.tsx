@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { ExternalLink, Code2, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Code2, ArrowUpRight, Smartphone, Globe } from "lucide-react";
 import { SectionLabel } from "@/components/shared/SectionLabel";
 import { GradientText } from "@/components/shared/GradientText";
 import { GlossyCard } from "@/components/shared/GlossyCard";
@@ -62,7 +62,7 @@ function ProjectVisualZone({
   isHovered: boolean;
 }) {
   const accent = categoryAccent[project.category];
-  const imageSrc = projectImages[index % projectImages.length];
+  const imageSrc = project.image ?? projectImages[index % projectImages.length];
   
   return (
     <div
@@ -186,7 +186,40 @@ function FeaturedProjectCard({ project, index }: { project: ProjectItem; index: 
           </div>
 
           {/* Links */}
-          <div className="flex items-center gap-3 pt-1 border-t border-brand-border">
+          <div className="flex items-center gap-3 pt-1 border-t border-brand-border flex-wrap">
+            {project.androidUrl && (
+              <a
+                href={project.androidUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-mono text-[0.68rem] tracking-wide uppercase text-brand-text-muted hover:text-[#3ddc84] transition-colors duration-200"
+              >
+                <Smartphone size={13} />
+                Android
+              </a>
+            )}
+            {project.iosUrl && (
+              <a
+                href={project.iosUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-mono text-[0.68rem] tracking-wide uppercase text-brand-text-muted hover:text-[#a2aaad] transition-colors duration-200"
+              >
+                <Smartphone size={13} />
+                iOS
+              </a>
+            )}
+            {project.webUrl && (
+              <a
+                href={project.webUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 font-mono text-[0.68rem] tracking-wide uppercase text-brand-text-muted hover:text-brand-accent transition-colors duration-200"
+              >
+                <Globe size={13} />
+                Web
+              </a>
+            )}
             {project.repoUrl && project.repoUrl !== "#" && (
               <a
                 href={project.repoUrl}
@@ -196,17 +229,6 @@ function FeaturedProjectCard({ project, index }: { project: ProjectItem; index: 
               >
                 <Code2 size={13} />
                 Source
-              </a>
-            )}
-            {project.liveUrl && project.liveUrl !== "#" && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 font-mono text-[0.68rem] tracking-wide uppercase text-brand-text-muted hover:text-brand-accent transition-colors duration-200"
-              >
-                <ExternalLink size={13} />
-                Live
               </a>
             )}
             <span className="ml-auto opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">

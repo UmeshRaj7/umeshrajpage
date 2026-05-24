@@ -9,7 +9,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "Dart", level: "core" },
       { name: "Android", level: "core" },
       { name: "iOS", level: "proficient" },
-      { name: "React Native", level: "familiar" },
     ],
   },
   {
@@ -28,10 +27,10 @@ export const skillGroups: SkillGroup[] = [
     category: "Web",
     icon: "🌐",
     skills: [
-      { name: "React", level: "proficient" },
-      { name: "Next.js", level: "proficient" },
-      { name: "TypeScript", level: "proficient" },
-      { name: "Tailwind CSS", level: "proficient" },
+      { name: "Flutter", level: "proficient" },
+      { name: "HTML", level: "familiar" },
+      { name: "Next.js", level: "familiar" },
+      { name: "TypeScript", level: "familiar" },
     ],
   },
   {
@@ -50,6 +49,7 @@ export const skillGroups: SkillGroup[] = [
     icon: "🗄️",
     skills: [
       { name: "PostgreSQL", level: "core" },
+      { name: "Firebase", level: "proficient" },
       { name: "MySQL", level: "core" },
       { name: "Redis", level: "proficient" },
       { name: "Docker", level: "proficient" },
@@ -66,7 +66,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Team Leadership", level: "core" },
       { name: "Engineering Mentorship", level: "core" },
       { name: "Product Collaboration", level: "core" },
-      { name: "Agile / Scrum", level: "proficient" },
+      { name: "Agile / Scrum", level: "core" },
     ],
   },
 ];

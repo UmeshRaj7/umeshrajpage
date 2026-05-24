@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { Mail, Code2, Link2, BookOpen, ArrowUpRight, Send } from "lucide-react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { Mail, Code2, Link2, BookOpen, ArrowUpRight, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { SectionLabel } from "@/components/shared/SectionLabel";
 import { siteConfig } from "@/config/site";
 import { EASE_CINEMATIC } from "@/styles/animations";
@@ -23,6 +23,35 @@ export function ContactSection() {
   const formInView = useInView(formRef, { once: true, margin: "-60px" });
 
   const [fields, setFields] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("loading");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
+          subject: `Portfolio contact from ${fields.name}`,
+          from_name: fields.name,
+          ...fields,
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setStatus("success");
+        setFields({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  }
 
   return (
     <section
@@ -161,7 +190,7 @@ export function ContactSection() {
               initial={{ opacity: 0, y: 36 }}
               animate={formInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, ease: EASE_CINEMATIC, delay: 0.15 }}
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSubmit}
               className="relative overflow-hidden flex flex-col gap-5 rounded-sm border border-brand-border bg-brand-surface p-8"
             >
               {/* Draw-in top accent bar */}
@@ -227,13 +256,44 @@ export function ContactSection() {
 
               <motion.button
                 type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                className="group self-start inline-flex items-center gap-2.5 rounded-sm border border-brand-accent px-6 py-3.5 text-sm font-semibold text-brand-accent transition-all duration-200 hover:bg-[rgba(0,198,255,0.07)] hover:shadow-[0_0_32px_rgba(0,198,255,0.15)]"
+                disabled={status === "loading" || status === "success"}
+                whileHover={{ scale: status === "idle" ? 1.02 : 1 }}
+                whileTap={{ scale: status === "idle" ? 0.97 : 1 }}
+                className="group self-start inline-flex items-center gap-2.5 rounded-sm border border-brand-accent px-6 py-3.5 text-sm font-semibold text-brand-accent transition-all duration-200 hover:bg-[rgba(0,198,255,0.07)] hover:shadow-[0_0_32px_rgba(0,198,255,0.15)] disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <Send size={14} />
-                Send Message
+                {status === "loading" ? (
+                  <><Loader2 size={14} className="animate-spin" /> Sending…</>
+                ) : status === "success" ? (
+                  <><CheckCircle2 size={14} /> Sent!</>
+                ) : (
+                  <><Send size={14} /> Send Message</>
+                )}
               </motion.button>
+
+              <AnimatePresence>
+                {status === "success" && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="flex items-center gap-2 text-xs text-[var(--brand-accent)]"
+                  >
+                    <CheckCircle2 size={12} />
+                    Message received — I&apos;ll get back to you within 24 hours.
+                  </motion.p>
+                )}
+                {status === "error" && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="flex items-center gap-2 text-xs text-red-400"
+                  >
+                    <AlertCircle size={12} />
+                    Something went wrong. Try emailing me directly.
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </motion.form>
           </div>
         </div>

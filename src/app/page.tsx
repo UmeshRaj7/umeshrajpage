@@ -5,10 +5,12 @@ import { JourneySection } from "@/components/sections/JourneySection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { EducationSection } from "@/components/sections/EducationSection";
+import { CertificationsSection } from "@/components/sections/CertificationsSection";
 import { ReposSection } from "@/components/sections/ReposSection";
 import { WritingSection } from "@/components/sections/WritingSection";
 import { PersonalSection } from "@/components/sections/PersonalSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { ResumeSection } from "@/components/sections/ResumeSection";
 import { IntroWrapper } from "@/components/shared/IntroWrapper";
 
 export default function HomePage() {
@@ -24,10 +26,12 @@ export default function HomePage() {
       <ExperienceSection />
       <ProjectsSection />
       <EducationSection />
+      <CertificationsSection />
       <ReposSection />
       <WritingSection />
       <PersonalSection />
       <ContactSection />
+      <ResumeSection />
     </IntroWrapper>
   );
 }

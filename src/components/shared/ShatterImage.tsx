@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -15,6 +15,33 @@ interface ShatterImageProps {
   gridSize?: number; // Number of tiles per row/column (default 4 = 16 tiles)
 }
 
+function generateTiles(gridSize: number) {
+  const tileWidth = 100 / gridSize;
+  const tileHeight = 100 / gridSize;
+  const result = [];
+  for (let row = 0; row < gridSize; row++) {
+    for (let col = 0; col < gridSize; col++) {
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 8 + Math.random() * 15;
+      const rotation = (Math.random() - 0.5) * 20;
+      result.push({
+        id: `${row}-${col}`,
+        row,
+        col,
+        x: col * tileWidth,
+        y: row * tileHeight,
+        width: tileWidth,
+        height: tileHeight,
+        offsetX: Math.cos(angle) * distance,
+        offsetY: Math.sin(angle) * distance,
+        rotation,
+        delay: (row + col) * 0.02,
+      });
+    }
+  }
+  return result;
+}
+
 export function ShatterImage({
   src,
   alt,
@@ -25,37 +52,7 @@ export function ShatterImage({
 }: ShatterImageProps) {
   const [isHovered, setIsHovered] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-
-  // Generate tile data with random offsets for shatter effect
-  const tiles = useMemo(() => {
-    const tileWidth = 100 / gridSize;
-    const tileHeight = 100 / gridSize;
-    const result = [];
-
-    for (let row = 0; row < gridSize; row++) {
-      for (let col = 0; col < gridSize; col++) {
-        // Random direction and distance for shatter
-        const angle = Math.random() * Math.PI * 2;
-        const distance = 8 + Math.random() * 15; // 8-23px offset
-        const rotation = (Math.random() - 0.5) * 20; // -10 to 10 degrees
-
-        result.push({
-          id: `${row}-${col}`,
-          row,
-          col,
-          x: col * tileWidth,
-          y: row * tileHeight,
-          width: tileWidth,
-          height: tileHeight,
-          offsetX: Math.cos(angle) * distance,
-          offsetY: Math.sin(angle) * distance,
-          rotation,
-          delay: (row + col) * 0.02, // Staggered animation
-        });
-      }
-    }
-    return result;
-  }, [gridSize]);
+  const [tiles] = useState(() => generateTiles(gridSize));
 
   return (
     <div
@@ -113,16 +110,24 @@ export function ShatterImage({
               delay: isHovered ? tile.delay : (gridSize * 2 - tile.row - tile.col) * 0.015,
             }}
           >
-            {/* Each tile shows a portion of the full image */}
+            {/* Full image positioned so this tile shows its correct portion */}
             <div
-              className="relative w-full h-full"
               style={{
-                // Position the background to show the correct portion
-                backgroundImage: `url(${src})`,
-                backgroundSize: `${gridSize * 100}% ${gridSize * 100}%`,
-                backgroundPosition: `${tile.col * (100 / (gridSize - 1))}% ${tile.row * (100 / (gridSize - 1))}%`,
+                position: "absolute",
+                width: `${gridSize * 100}%`,
+                height: `${gridSize * 100}%`,
+                left: `-${tile.col * 100}%`,
+                top: `-${tile.row * 100}%`,
               }}
-            />
+            >
+              <Image
+                src={src}
+                alt=""
+                fill
+                className="object-cover"
+                sizes={`${width}px`}
+              />
+            </div>
           </motion.div>
         ))}
       </div>

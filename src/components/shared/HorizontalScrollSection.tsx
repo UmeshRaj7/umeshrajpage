@@ -124,6 +124,9 @@ function SlidePanel({
     [1, 1, 1.1]
   );
 
+  // Negative chromatic offset for blue channel (must be unconditional)
+  const chromaticOffsetNeg = useTransform(chromaticOffset, (v) => -v);
+
   return (
     <div
       className="relative flex-shrink-0 w-screen h-full flex items-center"
@@ -219,7 +222,7 @@ function SlidePanel({
                 <motion.div
                   className="absolute inset-0"
                   style={{
-                    x: useTransform(chromaticOffset, (v) => -v),
+                    x: chromaticOffsetNeg,
                     mixBlendMode: "screen",
                   }}
                 >

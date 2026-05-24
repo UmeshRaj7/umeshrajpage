@@ -28,7 +28,7 @@ const journeySlides = [
     id: "chapter-3",
     image: "/images/journey-mastery.svg",
     title: "MASTERY",
-    subtitle: "2022 · THE REFINEMENT",
+    subtitle: "2023 · THE REFINEMENT",
     description:
       "Architecture at scale. AI-first engineering. Building systems that serve millions. The craft becomes art when you stop thinking about the tools.",
     accentColor: "#00ffaa",

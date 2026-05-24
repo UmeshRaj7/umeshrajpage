@@ -9,10 +9,10 @@ export const siteConfig: SiteConfig = {
   ogImage: "/og-image.svg",
   author: {
     name: "Umesh Raj Reddy",
-    email: "hello@umeshrajreddy.dev",
-    github: "https://github.com/umeshrajreddy",
-    linkedin: "https://linkedin.com/in/umeshrajreddy",
-    medium: "https://medium.com/@umeshrajreddy",
+    email: "umeshau789@gmail.com",
+    github: "https://github.com/UmeshRaj7",
+    linkedin: "https://www.linkedin.com/in/umesh-raj-425b00135/",
+    medium: "https://medium.com/@umeshau789",
   },
 };
 

@@ -872,7 +872,7 @@ The journey ends with an open door. Not a form — an invitation. The feeling is
 │                  remarkable.                            │
 │                                                         │
 │                                                         │
-│               hello@umeshraj.dev                        │
+│               umeshau789@gmail.com                        │
 │                       ↗                                 │
 │                                                         │
 │                                                         │
