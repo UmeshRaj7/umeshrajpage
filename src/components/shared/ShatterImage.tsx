@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -53,13 +53,45 @@ export function ShatterImage({
   const [isHovered, setIsHovered] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const [tiles] = useState(() => generateTiles(gridSize));
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // ── Mobile tap detection ────────────────────────────────────────
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: none)");
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  // When shattered on mobile, reset on next tap anywhere outside
+  useEffect(() => {
+    if (!isMobile || !isHovered) return;
+    const reset = () => setIsHovered(false);
+    const timer = setTimeout(() => {
+      document.addEventListener("click", reset, { once: true });
+    }, 0);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("click", reset);
+    };
+  }, [isMobile, isHovered]);
 
   return (
     <div
+      ref={containerRef}
       className={cn("relative overflow-visible cursor-pointer", className)}
       style={{ width, height }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseEnter={() => !isMobile && setIsHovered(true)}
+      onMouseLeave={() => !isMobile && setIsHovered(false)}
+      onClick={(e) => {
+        if (!isMobile) return;
+        e.stopPropagation();
+        setIsHovered(prev => !prev);
+      }}
     >
       {/* Glow effect behind */}
       <motion.div

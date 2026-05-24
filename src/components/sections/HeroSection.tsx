@@ -201,6 +201,28 @@ export function HeroSection() {
           </motion.div>
         </div>
 
+        {/* ── Mobile portrait — stacked below CTA, hidden on desktop ── */}
+        <motion.div
+          className="flex lg:hidden justify-center pb-10 pt-4"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.9,
+            ease: EASE_CINEMATIC,
+            delay: prefersReducedMotion ? 0.6 : 4.4,
+          }}
+        >
+          <MaskedPortrait
+            maskedSrc="/images/portrait-masked.png"
+            revealedSrc="/images/revealed-croppeddd.png"
+            alt="Umesh Raj"
+            width={220}
+            height={280}
+            revealSize={90}
+            className="rounded-2xl"
+          />
+        </motion.div>
+
         {/* Lower breathing room */}
         <div style={{ flexShrink: 0, height: "clamp(2rem, 4vh, 5rem)" }} />
       </motion.div>

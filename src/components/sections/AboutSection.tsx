@@ -62,7 +62,7 @@ export function AboutSection() {
         </AnimatedSection>
 
         {/* ── Photo with Shatter Effect ─────────────────────── */}
-        <AnimatedSection variant="rise" className="mb-14 hidden lg:block">
+        <AnimatedSection variant="rise" className="mb-10 flex justify-center lg:justify-start lg:mb-14">
           <div className="relative w-fit">
             <ShatterImage
               src="/images/umesh-raj-identity.jpg"

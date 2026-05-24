@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { motion, useAnimationFrame } from "framer-motion";
+import { motion, useAnimationFrame, useInView } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -35,9 +35,41 @@ export function MaskedPortrait({
   const [time, setTime] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
-  // Animate time for fire wave effect
+  // ── Mobile auto-reveal ─────────────────────────────────────────
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches
+  );
+  const [mobileRevealProgress, setMobileRevealProgress] = useState(0);
+  const isInView = useInView(containerRef, { once: true, margin: "-10%" });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(hover: none)");
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || !isInView || prefersReducedMotion) return;
+    const duration = 1800;
+    const start = performance.now();
+    let raf: number;
+    const animate = (now: number) => {
+      const elapsed = now - start;
+      const p = Math.min(elapsed / duration, 1);
+      // easeInOutCubic
+      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      setMobileRevealProgress(eased);
+      if (p < 1) raf = requestAnimationFrame(animate);
+    };
+    raf = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(raf);
+  }, [isMobile, isInView, prefersReducedMotion]);
+
+  // Animate time — desktop hover fire + mobile burn edge
   useAnimationFrame((t) => {
-    if (isHovering && !prefersReducedMotion) {
+    const mobileActive = isMobile && mobileRevealProgress > 0 && mobileRevealProgress < 1;
+    if ((isHovering || mobileActive) && !prefersReducedMotion) {
       setTime(t * 0.003);
     }
   });
@@ -57,7 +89,7 @@ export function MaskedPortrait({
     setMousePos({ x: width / 2, y: height / 2 });
   };
 
-  // Generate fire wave path
+  // Generate fire wave path (desktop hover only)
   const generateFireWavePath = () => {
     const cx = mousePos.x;
     const cy = mousePos.y;
@@ -67,23 +99,37 @@ export function MaskedPortrait({
 
     for (let i = 0; i <= segments; i++) {
       const angle = (i / segments) * Math.PI * 2;
-      // Add wavy distortion that animates
       const wave1 = Math.sin(angle * 8 + time * 2) * 8;
       const wave2 = Math.sin(angle * 12 - time * 3) * 5;
       const wave3 = Math.sin(angle * 4 + time) * 12;
       const noise = wave1 + wave2 + wave3;
-      
       const r = baseRadius + (isHovering ? noise : 0);
       const x = cx + Math.cos(angle) * r;
       const y = cy + Math.sin(angle) * r;
-      
       points.push(`${x},${y}`);
     }
 
     return `M ${points[0]} ${points.slice(1).map(p => `L ${p}`).join(' ')} Z`;
   };
 
+  // Wavy burn clip path for mobile — mask burns from bottom to top
+  const generateMobileBurnClipPath = () => {
+    if (mobileRevealProgress <= 0) return `M 0,0 L ${width},0 L ${width},${height} L 0,${height} Z`;
+    if (mobileRevealProgress >= 1) return `M 0,0 L 0,0 Z`;
+    const burnY = height * (1 - mobileRevealProgress);
+    const segments = 40;
+    const pts: string[] = [];
+    // Wavy edge from right to left at burnY
+    for (let i = segments; i >= 0; i--) {
+      const x = (i / segments) * width;
+      const wave = Math.sin(i * 1.2 + time * 4) * 8 + Math.sin(i * 2.3 - time * 3) * 4;
+      pts.push(`${x},${Math.max(0, burnY + wave)}`);
+    }
+    return `M 0,0 L ${width},0 L ${width},${burnY} ${pts.map(p => `L ${p}`).join(' ')} Z`;
+  };
+
   const clipPath = generateFireWavePath();
+  const mobileBurnClipPath = isMobile ? generateMobileBurnClipPath() : '';
 
   return (
     <div
@@ -107,36 +153,50 @@ export function MaskedPortrait({
         </defs>
       </svg>
 
-      {/* Base layer: Masked image (always visible) */}
+      {/* Base layer — desktop: masked | mobile: real portrait always visible */}
       <Image
-        src={maskedSrc}
-        alt={`${alt} - masked`}
+        src={isMobile ? revealedSrc : maskedSrc}
+        alt={isMobile ? alt : `${alt} - masked`}
         width={width}
         height={height}
         className="absolute inset-0 w-full h-full object-cover"
         priority
       />
 
-      {/* Reveal layer: Only visible through fire wave clip */}
+      {/* Effect layer — desktop: fire reveal | mobile: mask burns away */}
       <motion.div
         className="absolute inset-0"
         style={{
-          clipPath: `path('${clipPath}')`,
+          clipPath: isMobile ? `path('${mobileBurnClipPath}')` : `path('${clipPath}')`,
         }}
         animate={{
-          opacity: isHovering ? 1 : 0,
+          opacity: isMobile ? 1 : (isHovering ? 1 : 0),
         }}
-        transition={{ duration: 0.2 }}
+        transition={{ duration: isMobile ? 0 : 0.2 }}
       >
         <Image
-          src={revealedSrc}
-          alt={alt}
+          src={isMobile ? maskedSrc : revealedSrc}
+          alt={isMobile ? `${alt} - masked` : alt}
           width={width}
           height={height}
           className="w-full h-full object-cover"
           priority
         />
       </motion.div>
+
+      {/* Mobile burn glow — fire edge that follows the burn line upward */}
+      {isMobile && mobileRevealProgress > 0.01 && mobileRevealProgress < 0.98 && (
+        <div
+          className="absolute left-0 right-0 pointer-events-none"
+          style={{
+            top: `${(1 - mobileRevealProgress) * 100}%`,
+            height: '32px',
+            transform: 'translateY(-50%)',
+            background: 'linear-gradient(to bottom, transparent, rgba(255,120,0,0.65), rgba(255,50,0,0.5), transparent)',
+            filter: 'blur(6px)',
+          }}
+        />
+      )}
 
       {/* Fire glow effect around the reveal edge */}
       {isHovering && !prefersReducedMotion && (
@@ -211,17 +271,19 @@ export function MaskedPortrait({
         </div>
       )}
 
-      {/* Hover instruction */}
-      <motion.div
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: isHovering ? 0 : 1, y: isHovering ? 10 : 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        <span className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-brand-text-muted px-3 py-1.5 rounded-full border border-brand-border bg-brand-bg/80 backdrop-blur-sm">
-          Hover to reveal
-        </span>
-      </motion.div>
+      {/* Hover instruction — desktop only */}
+      {!isMobile && (
+        <motion.div
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: isHovering ? 0 : 1, y: isHovering ? 10 : 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <span className="font-mono text-[0.6rem] tracking-[0.2em] uppercase text-brand-text-muted px-3 py-1.5 rounded-full border border-brand-border bg-brand-bg/80 backdrop-blur-sm">
+            Hover to reveal
+          </span>
+        </motion.div>
+      )}
     </div>
   );
 }

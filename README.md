@@ -9,7 +9,7 @@
 > **Cinematic, dark-themed personal brand site for Umesh Raj Reddy — Technical Architect & AI-First Engineer.**  
 > 9+ years of engineering. 3M+ users impacted. Mobile · Backend · AI.
 
-🌐 **Live:** [umeshrajreddy.dev](https://umeshrajreddy.dev)  
+🌐 **Live:** [umeshraj.vercel.app](https://umeshraj.vercel.app/)  
 💼 **LinkedIn:** [linkedin.com/in/umesh-raj-425b00135](https://www.linkedin.com/in/umesh-raj-425b00135/)  
 🐙 **GitHub:** [github.com/UmeshRaj7](https://github.com/UmeshRaj7)
 
